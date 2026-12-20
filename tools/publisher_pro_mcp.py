@@ -231,30 +231,34 @@ def resolve_project_files(project_dir: str) -> dict:
 
 
 def get_next_schedule_slot(xlsx_path: Path = Path(__file__).resolve().parent.parent / "docs" / "published_video.xlsx") -> tuple[str, str]:
-    """Read the newest (top, Row 2) scheduled Date from published_video.xlsx and return the next daily 07:00 PM slot."""
+    """Read the newest (top, Row 2) scheduled Date & Time from published_video.xlsx and return the next 2x/day slot (12:00 PM / 07:00 PM)."""
     try:
         import openpyxl
         wb = openpyxl.load_workbook(xlsx_path, read_only=True)
         ws = wb.active
-        newest_date_str = None
+        newest_date_str, newest_time_str = None, None
         for row in ws.iter_rows(min_row=2, values_only=True):
             if row and row[0]:
                 if len(row) >= 2 and row[1]:
                     newest_date_str = str(row[1]).strip()
+                if len(row) >= 3 and row[2]:
+                    newest_time_str = str(row[2]).strip()
                 break  # Row 2 is always the newest entry
         wb.close()
         if newest_date_str:
             for fmt in ("%b %d, %Y", "%Y-%m-%d", "%m/%d/%Y"):
                 try:
                     d = datetime.strptime(newest_date_str, fmt).date()
-                    return (d + timedelta(days=1)).strftime("%b %-d, %Y"), "07:00 PM"
+                    if newest_time_str and "12:00" in newest_time_str:
+                        return d.strftime("%b %-d, %Y"), "07:00 PM"
+                    return (d + timedelta(days=1)).strftime("%b %-d, %Y"), "12:00 PM"
                 except ValueError:
                     continue
     except Exception:
         pass
     now = datetime.now()
-    target = now.date() if now.hour < 18 else (now.date() + timedelta(days=1))
-    return target.strftime("%b %-d, %Y"), "07:00 PM"
+    target = now.date() if now.hour < 11 else (now.date() + timedelta(days=1))
+    return target.strftime("%b %-d, %Y"), "12:00 PM"
 
 
 def normalize_schedule_date(date_str: str) -> str:
