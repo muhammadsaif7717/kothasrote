@@ -34,8 +34,7 @@ All agent skill folders link back to the canonical files at the repo root:
 3. **SRT subtitles**: `tools/video.py time` aligns the script to the voiceover and saves row/word timestamps in `timing.js` (using `faster-whisper`/`whisper`/`whisper-cli` if installed, otherwise pause detection). If the user asks for an `.srt` file, generate it from `timing.js` (or speech-to-text output).
 4. **Workspace folder conventions**:
    - **`raw/`** — User input materials (script `.txt`/`.md`/`.docx` and voiceover `.mp3`/`.wav`/`.m4a`).
-   - **`projects/<story-name>/`** — Intermediate working directory for each video (never overwrite the skill root).
-   - **`output/`** — Final deliverables:
+   - **`projects/<slug>/`** — Working & final deliverable directory for each video (never overwrite the skill root). Once verified, keep ONLY the final deliverables inside `projects/<slug>/`:
      - Video file named after the video title (e.g. `<video-title>.mp4`, replacing any `/` or `:` with `-`)
      - `thumb.png` (9:16 thumbnail, 1080x1920 — for Facebook Reels / Shorts)
      - `thumb_16x9.png` (16:9 thumbnail, 1920x1080 — for YouTube long videos)
@@ -78,21 +77,20 @@ A project virtual environment lives at `.venv/` (created with `uv` on Python 3.1
 .venv/bin/python tools/video.py sound  projects/<story-name>
 .venv/bin/python tools/video.py render projects/<story-name>
 .venv/bin/python tools/video.py verify projects/<story-name>
-#    Deliver to output/:
+#    Keep final deliverables inside projects/<slug>/:
 #    1. <Video Title>.mp4 (1080x1920, 9:16)
 #    2. thumb.png (1080x1920, 9:16) and thumb_16x9.png (1920x1080, 16:9) high-CTR Bengali thumbnails
 #    3. captions.srt (synced SRT subtitles)
 #    4. posting_details.md (one-click copy blocks: 1 YouTube SEO Title, SEO Description with timestamps + hashtags, video-specific YouTube Tags, short Pinned Comment, SEO Facebook Caption)
 #
-#    Post-generation cleanup: once all deliverables are verified in output/,
-#    delete everything inside projects/ and raw/ (keeping the empty folders).
+#    Post-generation cleanup: remove intermediate build files and raw/ contents, keeping only the final deliverables in projects/<slug>/ until published/done.
 ```
 
 ## Auto-Publishing (YouTube & Facebook)
 
 - **Channel Config**: `channel_config.json` holds `youtube_channel_id`, `facebook_business_id`, and `facebook_asset_id` for this Bengali story channel.
 - **Published Tracker & Drive Sync**: `docs/published_video.xlsx` (sheet `Published Videos`, columns `Title`, `Date`, `Time`, `Pinned Comment`) tracks all published/scheduled videos **newest-first at Row 2**. Default daily publish schedule is **2 videos/day (`12:00 PM` & `07:00 PM` BD time)**, auto-detecting the next slot from Row 2. Check it before starting a new story, and after inserting each newly published/scheduled video at Row 2 once confirmed, **sync to Google Drive** (`gdrive mutate update 1hzysuYfnSWqJGQO91UVB9PYpSsNJgU3- /Users/saif/KothaSrote/docs/published_video.xlsx`).
-- **Publisher Bridge**: `tools/publisher_pro_mcp.py` + `ext/` (Chrome extension `"KothaSrote Publisher"`, WebSocket `ws://127.0.0.1:47833`) natively parses `output/posting_details.md`, `output/thumb.png` (Facebook Reels), `output/thumb_16x9.png` (YouTube), `output/captions.srt`, and `output/<Video Title>.mp4`.
+- **Publisher Bridge**: `tools/publisher_pro_mcp.py` + `ext/` (Chrome extension `"KothaSrote Publisher"`, WebSocket `ws://127.0.0.1:47833`) natively parses `projects/<slug>/posting_details.md`, `projects/<slug>/thumb.png` (Facebook Reels), `projects/<slug>/thumb_16x9.png` (YouTube), `projects/<slug>/captions.srt`, and `projects/<slug>/<Video Title>.mp4`.
 - **Permission-Gated**: NEVER upload/publish without explicit user permission, and always STOP before clicking the final Publish/Schedule button so the user can review.
 
 ## Updating Instructions
