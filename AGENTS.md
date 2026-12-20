@@ -33,7 +33,6 @@ All agent skill folders link back to the canonical files at the repo root:
    - **Video Production**: Never start drawing or building a video until both the finalized script and the user's voiceover (`.mp3`, `.wav`, `.m4a` from Google AI Studio) are provided.
 3. **SRT subtitles**: `tools/video.py time` aligns the script to the voiceover and saves row/word timestamps in `timing.js` (using `faster-whisper`/`whisper`/`whisper-cli` if installed, otherwise pause detection). If the user asks for an `.srt` file, generate it from `timing.js` (or speech-to-text output).
 4. **Workspace folder conventions**:
-   - **`raw/`** — User input materials (script `.txt`/`.md`/`.docx` and voiceover `.mp3`/`.wav`/`.m4a`).
    - **`projects/<slug>/`** — Working & final deliverable directory for each video (never overwrite the skill root). Once verified, keep ONLY the final deliverables inside `projects/<slug>/`:
      - Video file named after the video title (e.g. `<video-title>.mp4`, replacing any `/` or `:` with `-`)
      - `thumb.png` (9:16 thumbnail, 1080x1920 — for Facebook Reels / Shorts)
@@ -83,7 +82,7 @@ A project virtual environment lives at `.venv/` (created with `uv` on Python 3.1
 #    3. captions.srt (synced SRT subtitles)
 #    4. posting_details.md (one-click copy blocks: 1 YouTube SEO Title, SEO Description with timestamps + hashtags, video-specific YouTube Tags, short Pinned Comment, SEO Facebook Caption)
 #
-#    Post-generation cleanup: remove intermediate build files and raw/ contents, keeping only the final deliverables in projects/<slug>/ until published/done.
+#    Post-generation cleanup: remove intermediate build files, keeping only the final deliverables in projects/<slug>/ until published/done.
 ```
 
 ## Auto-Publishing (YouTube & Facebook)
