@@ -1,0 +1,25 @@
+const STORY = {
+  lang: 'bn',
+  seed: 12,
+  mark: '',
+  cast: {
+    boy: { sex: 'm', age: 'child', topCol: '#3f8fb5', lowCol: '#39435c', hair: 'spiky' },
+    oldman: { sex: 'm', age: 'old', top: 'kurta', topCol: '#8a9a6a', cover: 'cap', beard: '#e6e3ea', shape: 'long', skin: '#bf8357' },
+    mother: { sex: 'f', top: 'saree', topCol: '#d1567a', trim: '#f2b134', hair: 'bun', shape: 'heart', skin: '#e8b98c' },
+  },
+  music: [{ row: 1, mood: 'sad' }, { row: 7, mood: 'warm' }, { row: 11, mood: 'hope' }],
+  rows: [
+    { say: 'বৃষ্টির মধ্যে একটা ছেলে স্কুলের সামনে দাঁড়িয়ে ছিল।', set: 'school', time: 'rain', place: 'school', cam: 'wide', people: [{ who: 'boy', x: -90, face: 1, mood: 'sad', act: 'fold', lookAt: [.4, -.6] }] },
+    { say: 'তার কাছে কোনো ছাতা ছিল না।', cam: { on: 'boy', z: 1.1 }, people: [{ who: 'boy', mood: 'worried' }], bubble: { who: 'boy', t: 'ছাতা নাই!', on: 'ছাতা', think: true } },
+    { say: 'তখন এক বুড়ো মানুষ কাছে এসে বললেন, নাও, আমার ছাতাটা নাও।', cam: 'wide', by: 'oldman', people: [{ who: 'oldman', x: 170, enter: 'right', item: 'umbrella', act: 'umbrella', mood: 'happy' }, { who: 'boy', x: -110, act: 'rest', mood: 'calm', then: [{ on: 'নাও', mood: 'shock' }] }], bubble: { t: 'ছাতাটা নাও', on: 'নাও' } },
+    { say: 'ছেলেটা বলল, আপনি তো ভিজে যাবেন!', by: 'boy', people: [{ who: 'boy', mood: 'worried', act: 'explain' }], bubble: { t: 'আপনি ভিজবেন!', on: 'আপনি' } },
+    { say: 'বুড়ো মানুষটা হেসে বললেন, আমার বাড়ি কাছেই।', by: 'oldman', people: [{ who: 'oldman', mood: 'laugh', act: 'point', item: null }, { who: 'boy', to: -190, act: 'umbrella', item: 'umbrella', mood: 'happy' }], bubble: { t: 'বাড়ি কাছেই', on: 'আমার' } },
+    { say: 'ছেলেটা ছাতা মাথায় দিয়ে দৌড়ে বাড়ি ফিরল।', set: 'village', time: 'rain', scroll: 420, people: [{ who: 'boy', x: 0, face: 1, walk: true, run: true, act: 'umbrella', item: 'umbrella', mood: 'happy' }], cam: { fit: [-330, 330] }, sfx: [{ n: 'steps', d: 2.6, run: true }] },
+    { say: 'ঘরে ঢুকে মাকে সব কথা বলল।', set: 'room', time: 'rain', place: 'home', turn: true, look: { open: 1 }, by: 'boy', voiceOff: true, cam: 'wide', people: [{ who: 'mother', x: 150, face: -1, mood: 'calm' }, { who: 'boy', x: -130, enter: 'left', mood: 'happy', act: 'explain' }], props: [{ p: 'rug', x: 0, y: 30, z: -999 }, { p: 'cupboard', x: 420, y: -80 }] },
+    { say: 'মা অবাক হয়ে বললেন, ওনার বাড়ি তো নদীর ওপারে!', by: 'mother', people: [{ who: 'mother', mood: 'shock', act: 'heart' }, { who: 'boy', act: 'rest', then: [{ on: 'নদীর', mood: 'shock' }] }], bubble: { t: 'নদীর ওপারে!', on: 'নদীর', shout: true }, sfx: [{ n: 'thud', on: 'নদীর' }] },
+    { say: 'পরদিন সকালে মা আর ছেলে খাবার নিয়ে নদীর ঘাটে গেল।', set: 'river', time: 'morning', place: 'ghat', turn: true, cam: 'wide', people: [{ who: 'oldman', x: 210, face: -1, pose: 'sit', sitOn: 'stool', mood: 'tired' }, { who: 'mother', x: -60, enter: 'left', act: 'hold', item: 'plate', mood: 'happy' }, { who: 'boy', x: -240, enter: 'left', mood: 'happy' }], props: [{ p: 'stool', x: 205, y: -2 }] },
+    { say: 'বুড়ো মানুষটার চোখে পানি চলে এলো।', cam: { on: ['oldman'], z: 1.05 }, people: [{ who: 'oldman', mood: 'happy', tears: true, act: 'heart' }, { who: 'mother', act: 'give', lookAt: 'oldman', face: 1 }] },
+    { say: 'সেদিন থেকে প্রতি শুক্রবার তারা তিনজন একসাথে খায়।', set: 'tinRoom', place: 'hut', turn: true, people: [{ who: 'oldman', x: -230, pose: 'floor', mood: 'laugh', face: 1, act: 'eat' }, { who: 'boy', x: 0, y: -30, pose: 'floor', mood: 'happy', act: 'eat' }, { who: 'mother', x: 230, pose: 'floor', mood: 'happy', face: -1 }], props: [{ p: 'mat', x: 0, y: 4, w: 760, z: -999 }, { p: 'plate', x: -100, y: 30, front: true, show: 'তিনজন' }, { p: 'plate', x: 10, y: 34, front: true, show: 'তিনজন' }, { p: 'plate', x: 120, y: 30, front: true, show: 'তিনজন' }] },
+    { say: 'একটা ছাতা, আর একটা নতুন পরিবার।', set: 'card', people: [], props: [{ p: 'umbrella', x: 0, y: -160, s: 1.7, show: 'ছাতা' }, { p: 'heart', x: 0, y: -90, s: 1.5, show: 'পরিবার' }], sfx: [{ n: 'shine', on: 'পরিবার' }] },
+  ],
+};

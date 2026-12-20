@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>stage</title>
+<link rel="preconnect" href="https://fonts.gstatic.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700&display=block" rel="stylesheet">
+<style>body{margin:0;background:#222}canvas{max-width:100%;max-height:100vh;display:block;margin:auto}</style><canvas id="stage"></canvas>
+<script>
+// load order: engine, the project's own drawings (extra.js, optional), the story, the voice timing, then the stage
+const P = new URLSearchParams(location.search).get('project').replace(/\/?$/, '/');
+for (const f of ['draw.js', 'people.js', 'props.js', 'sets.js', P + 'extra.js', P + 'story.js', P + 'timing.js', 'stage.js']) document.write(`<script src="${f}"><\/script>`);
+</script>
